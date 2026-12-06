@@ -1,0 +1,529 @@
+% !TeX program = pdflatex
+% il existe plusieurs classes de documents
+% pour des documents plus longs, vous pouvez utiliser
+% book ou report
+\documentclass[a4paper]{article}
+
+
+
+% vous pouvez changer les paramètres : voici les options disponibles :
+% - a4paper
+% - fancysections
+% - notitlepage ou titlepage
+% - onside ou twoside selon si vous voulez l'imprimer en recto-verso ou en recto
+% - sectionmark
+% - chaptermark (pour les 
+% - pagenumber
+% - enmanquedinspiration
+% en cas de doutes, pas de doutes, la documentation est sur :
+%  https://gitlab.binets.fr/typographix/polytechnique/-/blob/master/source/polytechnique.pdf
+\usepackage[a4paper,  fancysections,  titlepage]{polytechnique}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amsthm}
+\usepackage{amssymb}
+\usepackage{blindtext}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{mathtools}
+\usepackage{comment}
+\usepackage{stmaryrd}
+\usepackage{float}
+
+\newtheorem{theorem}{Th\'eor\`eme}[section]
+\newtheorem{lem}[theorem]{Lemme}
+\newtheorem{coro}[theorem]{Corollaire}
+\newtheorem{fait}[theorem]{Fait}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{prop}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{D\'efinition}
+\newtheorem{exem}[theorem]{Exemple}
+\newtheorem*{rem}{Remarque}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{problem}{Probl\`eme}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+
+% nous avons défini deux commandes :
+\newcommand{\code}[1]{%
+    \mbox{\ttfamily%
+        \detokenize{#1}%
+    }%
+}
+
+\newcommand{\resultat}[1]{%
+    \quad \rightsquigarrow \quad #1%
+}
+
+\author{Yunjie LUO}
+\date{25 août 2026}
+\title{Des Nombres Congruents à la Formule de Gross--Zagier}
+\subtitle{Une Épopée Arithmétique: Courbes Elliptiques et Formes Modulaires}%
+
+
+
+
+\begin{document}
+	\maketitle 
+    
+	\begin{abstract}
+    Cet article retrace l'évolution historique des idées mathématiques centrées sur les courbes elliptiques et les formes modulaires jusqu'à la formule de Gross-Zagier et ses généralisations. Suivant un déroulement chronologique, il examine le problème des nombres congruents (avant 972), la conjecture de Gauss sur les nombres de classes (1801), le théorème de Mordell concernant les courbes elliptiques (1922), les travaux précurseurs de Heegner (1952), les conjectures de Birch et Swinnerton-Dyer (années 1960), le théorème de Coates-Wiles (1977), la formule de Gross-Zagier (1986) et les développements ultérieurs issus de ceux-ci. À travers cette synthèse, cet article vise à rendre accessible le déroulement et la portée de cette histoire mathématique. 
+	\end{abstract}
+    
+    \tableofcontents
+    \newpage
+	\section{Introduction}
+La théorie des nombres, souvent qualifiée de « reine des mathématiques », a connu aux XX\textsuperscript{e} et XXI\textsuperscript{e} siècles des avancées spectaculaires, nourries par la fertilisation croisée avec la géométrie algébrique. Parmi les résultats phares de cette période figure la formule de Gross-Zagier (1986), qui établit un lien profond entre la hauteur de points spéciaux (points de Heegner) sur les courbes elliptiques et la dérivée première de leur fonction $L$ en un point central. En fournissant un outil puissant pour attaquer la conjecture de Birch et Swinnerton-Dyer, ce théorème est devenu une pierre angulaire de la théorie des nombres moderne.
+
+Cet article se propose de retracer, dans une perspective historique, l'enchaînement d'idées qui a conduit à ce résultat. Pour ce faire, nous prendrons comme fil conducteur deux outils centraux : les \emph{courbes elliptiques} et les \emph{formes modulaires}. Notre parcours, chronologique, partira d'un problème ancien -- celui des nombres congruents -- pour aboutir aux développements les plus récents. Il nous permettra de croiser les travaux de figures majeures telles que \textbf{Gauss}, \textbf{Mordell}, \textbf{Heegner}, \textbf{Birch}, \textbf{Swinnerton-Dyer}, \textbf{Wiles}, \textbf{Gross} et \textbf{Zagier}, et d'analyser comment leurs contributions se sont articul\'ees pour former un cadre math\'ematique coh\'erent.
+
+Ce travail trouve également son origine dans une circonstance plus personnelle : la disparition, à la fin de l'année 2025, de \textbf{Benedict Gross}, dont les travaux avec Zagier ont scellé l'un des chapitres les plus féconds de la théorie des nombres. Cet article rend hommage à sa mémoire en retraçant l'\'evolution des id\'ees auxquelles il a contribu\'e.
+
+Notre objectif est moins de présenter ces résultats dans leur forme technique définitive que d'éclairer la dynamique historique de leur élaboration. Nous mettrons ainsi l'accent sur la circulation des idées et sur la manière dont des problèmes concrets, parfois ancestraux, ont progressivement façonné — et été résolus par — des cadres théoriques d'une abstraction grandissante.
+
+\section{Deux Problèmes C\'el\`ebres}
+\subsection{Le Problème des Nombres Congruents}
+
+Nous débuterons par l'étude du célèbre problème diophantien connu sous le nom de « problème des nombres congruents », dont la formulation initiale remonte à un manuscrit arabe datant d'avant 972~\cite[Chapitre~XVI, Page~459]{dickson1920history}.
+\begin{definition}[Nombres congruents]
+    Un entier positif $n$ est dit \emph{congruent} s'il est l'aire d'un triangle rectangle dont les trois côtés sont des nombres rationnels.  Autrement dit, s'il existe des nombres rationnels positifs $a$, $b$ et $c$ tels que :
+\[
+a^2 + b^2 = c^2 \quad \text{et} \quad n = \frac{1}{2}ab.
+\]
+\end{definition}
+
+À l'aide du tableau suivant, nous pouvons vérifier que $5, 6$ et $7$ sont des nombres congruents.
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c|c|c}
+$n$ & Triangle rectangle rationnel $(a, b, c)$ & Équation \\
+\hline
+5 & $(\frac{3}{2}, \frac{20}{3}, \frac{41}{6})$ & $(\frac{3}{2})^2 + (\frac{20}{3})^2 = (\frac{41}{6})^2$ \\
+6 & $(3, 4, 5)$ & $3^2 + 4^2 = 5^2$ \\
+7 & $(\frac{24}{5}, \frac{35}{12}, \frac{337}{60})$ & $(\frac{24}{5})^2 + (\frac{35}{12})^2 = (\frac{337}{60})^2$ \\
+\end{tabular}
+\caption{Exemples de nombres congruents}
+\end{table}
+
+De plus, au XVII\textsuperscript{e} siècle, \textbf{Pierre de Fermat} a démontré, à l'aide de la méthode de \emph{descente infinie}, le théorème suivant.
+\begin{theorem}[Fermat]
+    $1$ n'est pas un nombre congruent.
+\end{theorem}
+Cela nous amène à poser la question suivante.
+
+\begin{problem}[Problème des nombres congruents]
+    Étant donné un entier positif $n$, comment déterminer s'il s'agit d'un nombre congruent ?
+\end{problem}
+Ce problème possède une reformulation en termes de courbes elliptiques que nous verrons à la section~\ref{sec:retour}. Une première simplification vient des triangles eux-mêmes. Multiplier leurs côtés par un entier $u>0$ multiplie leur aire par $u^2$. En divisant les côtés par $u$, on retrouve la réciproque. Ainsi $n$ est congruent si et seulement si $nu^2$ l'est. Pour étudier la répartition des nombres congruents, on peut donc se limiter aux entiers positifs sans facteur carré.
+
+Le reste modulo $8$ conduit à la conjecture suivante.
+\begin{conjecture}
+Tout entier positif sans facteur carré $n\equiv 5,6,7\pmod 8$ est congruent.
+\end{conjecture}
+
+\begin{rem}
+Pour les trois autres restes possibles, on connaît un résultat de densité. Parmi les entiers positifs sans facteur carré inférieurs ou égaux à $X$ et congrus à $1$, $2$ ou $3$ modulo $8$, la proportion de nombres congruents tend vers zéro quand $X$ tend vers l'infini~\cite[Corollaire~5.7]{burungale2022even}.
+\end{rem}
+
+\subsection{La Conjecture des Nombres de Classes}\label{sec:gauss}
+Cette section présente la conjecture des nombres de classes de Gauss et les idées arithmétiques qu'elle a inspirées.
+
+Au tournant du XIX\textsuperscript{e} siècle, \textbf{Carl Friedrich Gauss}, dans son œuvre fondamentale \textit{Disquisitiones Arithmeticae} (1801), introduit la notion de classe d'équivalence pour les formes quadratiques entières. 
+\begin{definition}[Formes quadratiques entières]
+    Une \emph{forme quadratique entière} est une expression $f(x,y) = ax^2 + bxy + cy^2$ avec $a,b,c \in \mathbb{Z}$. Son discriminant est défini par $D \coloneqq b^2 - 4ac$.
+\end{definition}
+
+\begin{definition}[Équivalence de formes quadratiques entières]
+    Deux formes quadratiques entières sont dites équivalentes si l'on peut passer de l'une à l'autre par une transformation linéaire dans $\mathrm{SL}_2(\mathbb{Z})$, i.e., 
+    \begin{equation*}
+        g(x,y)=f(ax+by,cx+dy),\ \begin{pmatrix}
+            a &b\\
+            c &d
+        \end{pmatrix}
+        \in \mathrm{SL}_2(\mathbb{Z}).
+    \end{equation*}
+\end{definition}
+
+Pour un discriminant $D<0$, le \emph{nombre de classes} $h(D)$ compte les classes, pour cette équivalence, de formes entières \emph{primitives et définies positives}, i.e., $\gcd(a,b,c)=1$ et $a>0$ pour $f(x,y)=ax^2+bxy+cy^2$. 
+
+Lorsque $D$ est un discriminant d'un corps quadratique imaginaire, on dit que $D$ est \emph{fondamental}. Dans ce cas, $h(D)$ est aussi le \emph{nombre de classes du corps} $K=\Q(\sqrt D)$. On peut donc formuler le problème de Gauss directement en termes de corps.
+
+\begin{conjecture}[Problème de Gauss, formulation moderne]
+    Un corps quadratique imaginaire est de nombre de classes un si et seulement si son discriminant appartient à l'ensemble
+    \[
+    \{-3,-4,-7,-8,-11,-19,-43,-67,-163\}.
+    \]
+\end{conjecture}
+
+Si l'on revient au problème pour les formes quadratiques, quatre autres discriminants donnent $h(D)=1$, à savoir $-12$, $-16$, $-27$ et $-28$~\cite[Théorème~7.30]{cox2013primes}. Ils redonnent des corps déjà présents dans la liste.
+
+En 1952, \textbf{Kurt Heegner}~\cite{heegner1952diophantische}, ingénieur radio et mathématicien autodidacte, propose une démonstration de la conjecture en exploitant les valeurs de fonctions modulaires en des points particuliers. Nous retrouverons ces \emph{points de Heegner} à la section~\ref{sec:heegner}. Pourtant, en raison de son style technique obscur et de sa marginalité académique, ses travaux restèrent largement méconnus et ne furent pas immédiatement acceptés par la communauté mathématique. Cet épisode illustre de manière exemplaire la distance qui peut exister entre l'intuition mathématique individuelle et les critères de légitimation collective.
+
+Une quinzaine d'années plus tard, \textbf{Alan Baker}~\cite{baker1966linear} et \textbf{Harold Stark}~\cite{stark1967complete} donnèrent des démonstrations indépendantes pour les corps de nombres dont le nombre de classes vaut un. 
+Quelques années plus tard, \textbf{Max Deuring}~\cite{deuring1968}, \textbf{Bryan Birch}~\cite{birch1969diophantine} et Stark~\cite{stark1969gap} réexaminèrent l'article de Heegner; ils confirmèrent la validité de l'argument de Heegner, tout en y découvrant une lacune qu'ils comblèrent.
+
+Dans le même article de 1952, Heegner annonce le résultat suivant sans en donner la preuve. 
+\begin{conjecture}[Heegner, 1952]\label{prop:heegner}
+    Tout nombre premier $p$ tel que $p \equiv 5$ ou $7 \pmod{8}$ est un nombre congruent.
+\end{conjecture}
+En 1990, Monsky établit le résultat pour les deux classes de nombres premiers~\cite[Corollaire~5.15~(1)]{monsky1990mock}.
+
+Ce lien précoce entre points spéciaux sur des courbes et propriétés arithmétiques préfigurait déjà les développements ultérieurs de la théorie des nombres. 
+
+\section{Les Courbes Elliptiques}
+\subsection{Le contexte historique}
+Dans cette section, nous retraçons la genèse des courbes elliptiques, depuis les premières manipulations algébriques du XVII\textsuperscript{e} siècle jusqu'aux recherches de Poincaré sur leurs points rationnels au début du XX\textsuperscript{e} siècle.
+Cette conception est essentielle pour appréhender les résultats profonds de la théorie moderne, notamment le théorème de Mordell et les conjectures de Birch et Swinnerton-Dyer.
+
+L'appellation « elliptique » vient des \emph{intégrales elliptiques}, rencontrées dès le XVII\textsuperscript{e} siècle dans le calcul de la longueur d'un arc d'ellipse. Nous ne détaillerons pas ici les intégrales elliptiques; le lecteur intéressé pourra consulter~\cite[Chapitre~2]{mckean1997elliptic}.
+
+En 1621, \textbf{Claude-Gaspard Bachet de Méziriac} publie une traduction latine commentée de l'\emph{Arithmétique} de Diophante. Il y montre comment obtenir une solution rationnelle de $y^2=x^3+c$ à partir d'une solution connue d'ordonnée non nulle. \textbf{Pierre de Fermat} s'intéresse aussi aux solutions entières. Pour $y^2=x^3-2$, il affirme que les seules sont $(3,\pm 5)$. Dans les années 1670, \textbf{Isaac Newton} donne une interprétation géométrique de la construction de solutions rationnelles~\cite[Pages~169--170]{ricebrown2012ellipses}. 
+La droite joignant deux points rationnels d'une courbe elliptique la rencontre en un troisième point rationnel, les intersections étant comptées avec multiplicité. Quand les deux points coïncident, on prend la tangente.
+
+Au XIX\textsuperscript{e} siècle, l'analyse éclaire à son tour la géométrie des cubiques. À la fin des années 1820, \textbf{Niels Henrik Abel}~\cite{abel1827recherches} et, indépendamment, \textbf{Carl Gustav Jacob Jacobi}~\cite{jacobi1829fundamenta} développent l'idée d'inverser les intégrales elliptiques. Ils obtiennent ainsi des fonctions de la variable complexe qui possèdent deux périodes indépendantes. Dès le semestre d'hiver 1862--1863, \textbf{Karl Weierstrass} enseigne à Berlin une théorie dans laquelle sa fonction $\wp$ et sa dérivée donnent les coordonnées d'un point sur une cubique. La formule d'addition de $\wp$ traduit en termes analytiques la construction par cordes et tangentes~\cite{weierstrass1883formeln}. 
+
+En 1896, \textbf{Christian Juel}~\cite{juel1896ueber} étudie l'\emph{addition} sur une courbe elliptique. Il démontre, par un argument géométrique, que le résultat est le même si l'on additionne trois points en commençant par les deux premiers ou par les deux derniers. C'est l'associativité, $(A+B)+C=A+(B+C)$.
+
+En 1901, \textbf{Henri Poincaré}~\cite{poincare1901proprietes} étudie ce que cette addition permet de dire des points rationnels d'une courbe elliptique. Il envisage que tous les points rationnels puissent s'obtenir à partir d'un nombre fini de «~points rationnels fondamentaux~». En 1922, \textbf{Louis Mordell}~\cite{mordell1922rational} le démontre.
+
+Ainsi, de l'étude des intégrales elliptiques à la structure de groupe de Poincaré, l'histoire des courbes elliptiques illustre la rencontre de l'analyse, de la géométrie et de l'arithmétique.
+
+\subsection{Le Théorème de Mordell}
+Dans cette section, nous introduisons formellement la notion de courbe elliptique, en présentons les propriétés fondamentales et énonçons les principaux théorèmes qui y sont associés. Parmi ces résultats, le plus important est le théorème de Mordell, qui est le fondement de l'arithmétique des courbes elliptiques.
+
+\begin{definition}[Courbe elliptique]
+Une \emph{courbe elliptique} sur $\mathbb{Q}$ est donnée par l'\emph{équation de Weierstrass}:
+\[
+E : y^2 = x^3 + ax + b, \qquad a, b \in \mathbb{Q}, \ \Delta \coloneqq -16(4a^3 + 27b^2) \neq 0.
+\]
+La courbe \(E\) comprend également un unique \emph{point à l'infini}, noté \(\infty\).
+\end{definition}
+\begin{rem}
+Dans le plan projectif, un point se note $[X:Y:Z]$ et l'équation de Weierstrass s'écrit
+\[Y^2Z = X^3 + aXZ^2 + bZ^3.\]
+Chaque point $(x,y)$ sur $E$ correspond à un point $[X:Y:Z]$ avec $X=x$, $Y=y$, $Z=1$. Et le point à l'infini correspond à $[0:1:0]$.
+\end{rem}
+\begin{rem}
+    Sur $\Q$, une courbe elliptique est une courbe algébrique projective lisse de genre un, munie d'un point rationnel choisi comme origine.
+\end{rem}
+
+
+
+L'ensemble des points rationnels de \(E\) est donné par
+\[
+E(\Q)=\{(x,y)\in\Q^2 \mid y^2=x^3+ax+b\}\cup\{\infty\}.
+\] 
+
+La construction géométrique \emph{corde-tangente}, illustrée par la figure~\ref{fig:addition}, munit $E(\Q)$ d'une structure de groupe abélien. Le point à l'infini en est l'élément neutre. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{Addition-of-points-on-elliptic-curves.png}
+\caption{Addition de points sur une courbe elliptique}
+\label{fig:addition}
+\end{figure}
+
+En 1922, \textbf{Louis Mordell}~\cite{mordell1922rational} démontra le théorème fondamental suivant :
+\begin{theorem}[Mordell, 1922]
+Soit $E$ une courbe elliptique sur $\mathbb{Q}$. Alors le groupe $E(\mathbb{Q})$ est de type fini.
+\end{theorem}
+Les points d'ordre fini de $E(\Q)$ forment un sous-groupe fini, appelé \emph{sous-groupe de torsion} et noté $E(\Q)_{\mathrm{tors}}$. Il existe un entier $r\geq0$, appelé le \emph{rang}, tel que
+\[
+E(\mathbb{Q}) \cong E(\mathbb{Q})_{\text{tors}} \oplus \mathbb{Z}^{r}.
+\]
+\begin{rem}
+    Dans le même article, Mordell conjectura aussi que toute courbe projective lisse de genre au moins deux sur $\Q$ ne possède qu'un nombre fini de points rationnels. \textbf{Gerd Faltings}~\cite{faltings1983endlichkeitssatze} démontra cette conjecture en 1983, ce qui lui valut la médaille Fields en 1986.
+\end{rem}
+
+La structure de $E(\Q)$ nous am\`ene à deux problèmes distincts :
+\begin{enumerate}
+    \item Déterminer le sous-groupe de torsion fini $E(\mathbb{Q})_{\text{tors}}$.
+    \item Déterminer le rang $r$.
+\end{enumerate}
+
+Pour le premier problème, \textbf{Barry Mazur}~\cite[Théorème~8]{mazur1977modular} a dressé la liste complète des groupes de torsion.
+\begin{theorem}[Mazur, 1977]
+Le groupe de torsion $E(\mathbb{Q})_{\text{tors}}$ est isomorphe à l'un des quinze groupes suivants :
+\[
+\mathbb{Z}/N\mathbb{Z}, \quad N \in \{1, 2, \dots, 10, 12\};\qquad
+(\mathbb{Z}/2\mathbb{Z}) \oplus (\mathbb{Z}/2N\mathbb{Z}), \quad N = 1, 2, 3, 4.
+\]
+\end{theorem}
+
+Pour le second problème, on ne sait même pas s'il existe une borne uniforme pour les rangs de toutes les courbes elliptiques sur $\Q$. Pour une courbe $E$ donnée, la conjecture de Birch et Swinnerton-Dyer propose de lire son rang dans le comportement de la fonction $L$ de $E$ au point $s=1$. Nous y reviendrons à la section~\ref{sec:bsd}.
+
+\subsection{Retour sur les Nombres Congruents}\label{sec:retour}
+Dans cette section, nous détaillons le lien profond entre les nombres congruents et les courbes elliptiques.
+
+\begin{prop}\label{prop:cong}
+    Un entier positif $n$ (sans facteur carré) est congruent si et seulement si la courbe elliptique
+\[
+E_n : y^2 = x^3 - n^2x
+\]
+possède un point rationnel $(x, y)$ avec $y \neq 0$.
+\end{prop}
+\begin{proof}[Idée de la preuve]
+    Si $n$ est congruent, il existe un triangle rectangle rationnel d'aire $n$. En notant $a,b,c$ ses côtés ($a^2+b^2=c^2$, $ab=2n$), on vérifie que le point
+    \(
+    (n(a-c)/b, {2n^2(a-c)/}{b^2})
+    \)
+    appartient à $E_n(\mathbb{Q})$ et a une ordonnée non nulle. Réciproquement, si $P=(x,y)\in E_n(\mathbb{Q})$ avec $y\neq0$, on peut construire les nombres
+    \[
+    a=\frac{x^2-n^2}{y},\quad b=\frac{2nx}{y},\quad c=\frac{x^2+n^2}{y},
+    \]
+    qui vérifient $a^2+b^2=c^2$ et $\frac{1}{2}ab=n$. Ainsi $n$ est l'aire du triangle rectangle de côtés $|a|,|b|,|c|$, donc $n$ est congruent.
+\end{proof}
+Le sous-groupe de torsion de $E_n(\Q)$ est isomorphe à $(\Z/2\Z)^2$, comme le rappelle Monsky~\cite[Page~45]{monsky1990mock}. Dans $E_n(\Q)$, les trois points $(0,0)$, $(n,0)$ et $(-n,0)$ sont chacun leur propre opposé, donc d'ordre deux. Avec le point à l'infini $\infty$, ils forment le sous-groupe de torsion $E_n(\Q)_{\mathrm{tors}}$. La proposition~\ref{prop:cong} montre alors que $n$ est congruent si et seulement si $E_n(\Q)$ est de rang positif.
+
+\section{Les Formes Modulaires}
+\subsection{Le contexte historique}
+L'histoire des formes modulaires est celle d'une rencontre entre l'analyse complexe, la géométrie hyperbolique et la théorie des nombres. Elle rejoint celle des courbes elliptiques lorsqu'on se demande ce qui change si l'on choisit autrement les deux périodes d'une fonction elliptique.
+
+Dès le XVIII\textsuperscript{e} siècle, \textbf{Leonhard Euler} utilise des produits infinis pour compter les partitions d'un entier, c'est-à-dire les manières de l'écrire comme une somme d'entiers positifs sans tenir compte de leur ordre. L'un de ces produits entrera plus tard dans la définition de la fonction êta de Dedekind. Au début du XIX\textsuperscript{e} siècle, \textbf{Carl Gustav Jacob Jacobi}~\cite{jacobi1829fundamenta} étudie les séries thêta, dont un exemple est la somme $\sum_{n\in\Z}e^{\pi i n^2z}$ pour $\operatorname{Im}(z)>0$. Il met en évidence des formules qui relient les valeurs de ces fonctions lorsqu'on transforme leur argument.
+
+À la fin du siècle, le programme d'Erlangen de \textbf{Felix Klein}~\cite{klein1890vorlesungen} propose d'étudier une géométrie à travers ses transformations. Klein étudie les transformations du demi-plan complexe supérieur qui correspondent aux changements de base du réseau des périodes, formé des combinaisons entières de deux périodes indépendantes. \textbf{Henri Poincaré}~\cite{poincare1882fuchsiens} étudie plus généralement des fonctions qui gardent la même valeur sous l'action de certains groupes de transformations du demi-plan, par exemple, le groupe de transformations de Möbius $z\mapsto (az+b)/(cz+d)$ avec $a,b,c,d\in\Z$ et $ad-bc=1$.
+
+Dans les années 1930, \textbf{Erich Hecke}~\cite{hecke1937modulfunktionen} introduit des opérateurs qui font apparaître des relations entre les coefficients de Fourier de certaines formes modulaires. En 1952, \textbf{Kurt Heegner}~\cite{heegner1952diophantische} exploite un autre lien avec l'arithmétique. En évaluant des fonctions modulaires en des points bien choisis, il obtient des nombres algébriques dont les propriétés éclairent le problème des nombres de classes.
+
+\subsection{Fondements des formes modulaires}\label{sec:formes}
+Considérons le \emph{demi-plan de Poincaré} $\mathbb H=\{z\in\C\mid\operatorname{Im}(z)>0\}$. Le groupe $\mathrm{SL}_2(\Z)$ agit sur $\mathbb H$ par les transformations $\gamma z\coloneqq (az+b)/(cz+d)$, où $\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$. Pour un entier $N\geq1$, on définit le \emph{sous-groupe de congruence}
+\[
+\Gamma_0(N)=\left\{\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathrm{SL}_2(\Z)\ \middle|\ N\mid c\right\}.
+\]
+Identifions deux points $z$ et $z'$ du demi-plan lorsqu'une matrice de $\Gamma_0(N)$ envoie $z$ sur $z'$. Pour décrire ce quotient, rappelons la notion de \emph{surface de Riemann}.
+
+\begin{definition}[Surface de Riemann]
+Une \emph{surface de Riemann} est un espace topologique $S$ connexe et séparé, muni d'un recouvrement ouvert dénombrable $(U_i)_{i\in I}$ et d'applications $\varphi_i$ vérifiant les deux conditions suivantes.
+\begin{enumerate}
+    \item Pour chaque $i$, l'application $\varphi_i$ est un homéomorphisme de $U_i$ sur un ouvert $V_i$ de $\C$.
+    \item Pour tous $i,j$ tels que $U_i\cap U_j\ne\varnothing$, l'application $\varphi_j\circ\varphi_i^{-1}$ est holomorphe sur $\varphi_i(U_i\cap U_j)$.
+\end{enumerate}
+\end{definition}
+\begin{rem}
+En langage moderne, une surface de Riemann est une variété complexe connexe de dimension complexe~$1$.
+\end{rem}
+
+Le quotient que nous venons de construire se note $Y_0(N)(\C)=\Gamma_0(N)\backslash\mathbb H$. C'est une surface de Riemann non compacte. Pour la rendre compacte, on regarde comment le même groupe agit sur les points du bord appartenant à $\Q\cup\{\infty\}$. Pour chacune de leurs orbites, on ajoute au quotient un point appelé une \emph{pointe}. La surface de Riemann compacte ainsi obtenue se note
+\[
+X_0(N)(\C)=\Gamma_0(N)\backslash\bigl(\mathbb H\cup\Q\cup\{\infty\}\bigr).
+\]
+\begin{exem}[$N=1$]
+Le groupe $\Gamma_0(1)=\mathrm{SL}_2(\Z)$ réunit tous les éléments de $\Q\cup\{\infty\}$ en une seule orbite. Il y a donc une seule pointe. Comme $Y_0(1)(\C)=\mathrm{SL}_2(\Z)\backslash\mathbb H\simeq \C$, la surface de Riemann compacte $X_0(1)(\C)$ est isomorphe à la sphère de Riemann.
+\end{exem}
+
+Nous allons considérer des fonctions méromorphes sur $X_0(N)(\C)$. Cela nous amène à la définition suivante.
+\begin{definition}[Fonctions modulaires]
+Une \emph{fonction modulaire} de niveau $N$ est une fonction méromorphe sur $\mathbb H$, invariante sous $\Gamma_0(N)$, dont la fonction induite sur $Y_0(N)(\C)$ se prolonge méromorphiquement à $X_0(N)(\C)$.
+\end{definition}
+
+L'invariance signifie que la fonction prend la même valeur en $z$ et en $\gamma z$. Pour une forme modulaire, ces deux valeurs sont reliées par un facteur qui dépend d'un entier appelé le \emph{poids}.
+
+\begin{samepage}
+\begin{definition}[Formes modulaires]
+Soit $k\geq0$ un entier. Une \emph{forme modulaire} de poids $k$ et de niveau $N$ est une fonction holomorphe $f:\mathbb H\to\C$ vérifiant les deux conditions suivantes.
+\begin{enumerate}
+    \item Pour toute matrice $\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Gamma_0(N)$ et tout $z\in\mathbb H$, on a
+    \[
+        f\!\left(\frac{az+b}{cz+d}\right)=(cz+d)^k f(z).
+    \]
+    \item La forme $f$ est \emph{holomorphe aux pointes} de $X_0(N)(\C)$. Cela signifie qu'à chaque pointe, le développement de Fourier de $f$ dans le paramètre de cette pointe ne contient aucune puissance négative.
+\end{enumerate}
+Une forme modulaire est dite \emph{cuspidale} si le terme constant de son développement est nul à chaque pointe. 
+\end{definition}
+\end{samepage}
+
+\begin{rem}
+Considérons d'abord la pointe $\infty$. La translation $z\mapsto z+1$ appartient à $\Gamma_0(N)$, donc $f(z+1)=f(z)$ et l'on peut écrire $f(z)=F(q)$ avec $q=e^{2\pi i z}$. Lorsque $\operatorname{Im}(z)\to+\infty$, on a $q\to0$. Au voisinage de cette pointe, $q$ sert de paramètre. Ajouter la pointe revient à ajouter le point $q=0$. La seconde condition demande que $F$ se prolonge holomorphiquement en $q=0$, autrement dit que son développement soit de la forme
+\[
+ f(z)=a_0+a_1q+a_2q^2+\cdots.
+\]
+
+Tout nombre rationnel $r$ peut ensuite s'écrire $\gamma\infty$ avec $\gamma\in\mathrm{SL}_2(\Z)$. En effet, si $r=a/c$ est une fraction irréductible, l'identité de Bézout fournit des entiers $b,d$ tels que $ad-bc=1$. La matrice $\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ envoie alors $\infty$ sur $a/c$. Ainsi, lorsque $\operatorname{Im}(\tau)\to+\infty$, le point $z=\gamma\tau$ reste dans $\mathbb H$ et tend vers $r$. 
+Pour étudier la pointe représentée par $r$, on développe donc à l'infini la fonction $g(\tau)=(c\tau+d)^{-k}f(\gamma\tau)$. 
+\end{rem}
+En première approximation, on peut considérer les fonctions modulaires et les formes modulaires comme des fonctions jouissant d'une « belle symétrie ».
+
+\subsection{Les Points de Heegner}\label{sec:heegner}
+À la section~\ref{sec:retour}, nous avons vu qu'un point rationnel d'ordre infini sur $E_n$ donne un triangle rectangle rationnel d'aire $n$. Comment trouver un tel point ? L'idée de Heegner est de chercher d'abord un point à coordonnées algébriques en évaluant des fonctions modulaires. Décrivons cette construction dans le langage qu'utilisera plus tard Birch~\cite{birch1969diophantine}.
+
+La surface $X_0(N)(\C)$ est l'ensemble des points complexes d'une courbe algébrique définie sur $\Q$, appelée \emph{courbe modulaire} et notée $X_0(N)$. Pour toute courbe elliptique $E/\Q$, on peut choisir un niveau $N$ et une application algébrique non constante $\varphi:X_0(N)\to E$, définie sur $\Q$, qui envoie la pointe $\infty$ sur le point à l'infini de $E$. Une telle application est une \emph{paramétrisation modulaire}. En pratique, elle donne les deux coordonnées d'un point de $E$ au moyen de deux fonctions modulaires $u$ et $v$, i.e. $(u(\tau),v(\tau))\in E$ lorsque ces valeurs sont finies.
+
+Comment choisir $\tau$ pour que les deux coordonnées soient algébriques ? Prenons $\tau$ dans un corps quadratique imaginaire $K$. Le réseau $\Z+\Z\tau$ possède alors une symétrie supplémentaire au sens suivant. Certains nombres complexes non réels envoient le réseau dans lui-même par multiplication. Ainsi, pour $\tau=i$, multiplier par $i$ envoie bien $\Z+\Z i$ dans lui-même. Cette opération définit aussi une multiplication sur la courbe elliptique complexe $\C/(\Z+\Z\tau)$. C'est ce qu'on appelle la \emph{multiplication complexe}. Pour plus de détails sur la multiplication complexe, le lecteur pourra consulter l'ouvrage de Cox~\cite[Chapitre~3, Section~10.C]{cox2013primes}.
+
+Dans la construction classique, on choisit $K$ de sorte que chaque nombre premier $p$ divisant $N$ s'y décompose en deux idéaux premiers distincts. C'est l'\emph{hypothèse de Heegner}. Si $D$ est le discriminant de $K$, on peut choisir une forme primitive $aX^2+bXY+cY^2$ de discriminant $D$ avec $a>0$ divisible par $N$. La racine $\tau\in\mathbb H$ de $a\tau^2+b\tau+c=0$ représente sur $X_0(N)$ un \emph{point de Heegner} $x$ de discriminant $D$~\cite[Chapitre~II, Section~1]{gross1986}.
+
+La théorie de la multiplication complexe assure que $x$ est défini sur une extension bien précise de $K$, son \emph{corps de classes de Hilbert} $H$.\footnote{C'est la plus grande extension galoisienne de $K$ dans laquelle les automorphismes sur $K$ commutent et où la décomposition d'un idéal premier de $K$ ne comporte aucun facteur premier répété.} Son degré sur $K$ est le nombre de classes d'idéaux de $K$. L'image $\varphi(x)$ appartient donc à $E(H)$~\cite[Chapitre~I, Section~1]{gross1986}.
+
+Pour obtenir un point sur $K$, on considère la somme des conjugués de $\varphi(x)$.
+\[
+ P_K=\sum_{\sigma\in\operatorname{Gal}(H/K)}\sigma\bigl(\varphi(x)\bigr)\in E(K).
+\]
+Les automorphismes permutent les termes de la somme, donc laissent $P_K$ fixe. Cela explique le passage de $H$ à $K$. À ce stade, on ne sait encore ni si $P_K$ est d'ordre infini, ni comment en tirer un point sur $\Q$. Nous retrouverons ces deux questions à la section~\ref{sec:gross}.
+
+\section{Explorations Modernes}
+\subsection{La Conjecture de Birch et Swinnerton-Dyer}\label{sec:bsd}
+Dans les années 1960, \textbf{Bryan Birch} et \textbf{Peter Swinnerton-Dyer} abordent le problème du rang à l'aide de l'ordinateur EDSAC~II de Cambridge. Leur idée est de comparer deux quantités de nature assez différente. D'un côté, le rang indique combien de points rationnels indépendants on peut trouver au maximum sur une courbe elliptique. De l'autre, on peut compter les solutions de son équation modulo un nombre premier~$p$.
+
+Considérons une courbe elliptique $E/\Q$. On dit qu'elle a \emph{bonne réduction} en $p$ si elle admet une équation de Weierstrass à coefficients entiers qui reste lisse modulo $p$, i.e., si son discriminant n'est pas divisible par $p$. Dans ce cas, notons $N_p$ le nombre de points de la courbe réduite sur $\mathbb F_p$, en comptant le point à l'infini.
+
+\begin{exem}
+Pour la courbe elliptique $E_6: y^2=x^3-36x$, l'équation devient $y^2=x^3-x$ modulo $5$. Elle a sept points affines et un point à l'infini, d'où $N_5=8$.
+\end{exem}
+
+Birch et Swinnerton-Dyer~\cite{bsd1965notes} ont multiplié les quotients $N_p/p$ pour des nombres premiers de plus en plus grands. Leurs calculs suggéraient que la croissance du produit dépendait du rang $r$ de la courbe elliptique étudiée. En se limitant aux bons premiers, leur prédiction s'écrit
+\[
+ \prod_{\substack{p\le X\\p\text{ de bonne réduction}}}\frac{N_p}{p}
+ \sim C_E(\log X)^r\qquad (X\to\infty),
+\]
+où $C_E>0$ est une constante dépendant de $E$.
+
+Ces mêmes comptages entrent dans la définition de la \emph{fonction $L$ de Hasse--Weil} de $E$. Comme la fonction zêta de Riemann, elle s'écrit comme un produit comportant un facteur pour chaque nombre premier. Pour $\operatorname{Re}(s)>3/2$, on a
+\[
+ L(E,s)=\prod_p L_p(E,s)=\sum_{n\ge1}\frac{a_n(E)}{n^s}.
+\]
+En un bon premier, on pose $a_p(E)=p+1-N_p$ et le facteur est
+\[
+ L_p(E,s)=\frac{1}{1-a_p(E)p^{-s}+p^{1-2s}}.
+\]
+En $s=1$, son dénominateur vaut exactement $N_p/p$. On reconnaît le quotient du calcul de Birch et Swinnerton-Dyer. Pour donner un sens à la valeur de la fonction $L$ elle-même en $1$, il faudra cependant la prolonger au-delà de la région où ce produit converge absolument.
+
+En un premier $p$ de mauvaise réduction, on choisit une équation de Weierstrass à coefficients entiers pour laquelle l'exposant de $p$ dans le discriminant est le plus petit possible. Si $p$ est impair, on peut compléter le carré et écrire l'équation réduite sous la forme $y^2=f(x)$. Le polynôme cubique $f$ a alors une racine multiple. Une racine triple donne une tangente double au point singulier et la réduction est dite \emph{additive}. Une racine double accompagnée d'une racine simple donne deux tangentes distinctes et la réduction est dite \emph{multiplicative}. Elle est \emph{déployée} si ces deux tangentes sont définies sur $\mathbb F_p$, et \emph{non déployée} sinon. Cette classification par les tangentes vaut aussi pour $p=2$~\cite[Chapitre~II, Section~3]{milne2020elliptic}.
+
+\begin{exem}[Trois types de mauvaise réduction sur une même courbe elliptique]
+La courbe $E:y^2+y=x^3-3x-1$ a pour discriminant $3^3\cdot5\cdot11$. Ses seuls premiers de mauvaise réduction sont $3$, $5$ et $11$. Pour étudier les trois cas, posons $v=2y+1$. L'équation devient $v^2=4x^3-12x-3$.
+\begin{itemize}
+    \item Modulo $3$, l'équation se réduit à $v^2=x^3$. La racine $0$ est triple et la droite $v=0$ est tangente double à l'origine. La réduction est additive.
+    \item Modulo $5$, la racine double est $x=-1$. En posant $u=x+1$, on obtient $v^2=3u^2+4u^3$. Les termes de degré deux donnent l'équation des tangentes, $v^2=3u^2$. Comme $3$ n'est pas un carré dans $\mathbb F_5$, la réduction est multiplicative non déployée.
+    \item Modulo $11$, la racine double est $x=1$. Cette fois, posons $u=x-1$. On obtient $v^2=u^2+4u^3$. Les deux tangentes sont donc $v=u$ et $v=-u$, toutes deux définies sur $\mathbb F_{11}$. La réduction est multiplicative déployée.
+\end{itemize}
+\end{exem}
+
+\begin{center}
+\begin{tabular}{lc}
+\hline
+Type de mauvaise réduction en $p$ & Facteur $L_p(E,s)$~\cite[Chapitre~IV, Section~10]{milne2020elliptic} \\
+\hline
+Multiplicative déployée & $(1-p^{-s})^{-1}$ \\
+Multiplicative non déployée & $(1+p^{-s})^{-1}$ \\
+Additive & $1$ \\
+\hline
+\end{tabular}
+\end{center}
+
+
+
+Ces calculs ont conduit Birch et Swinnerton-Dyer~\cite{bsd1965notes} à formuler leur conjecture en termes de la fonction $L$. En voici la partie qui concerne le rang.
+
+\begin{conjecture}[Birch et Swinnerton-Dyer, 1965]
+Pour toute courbe elliptique $E/\Q$, on a
+\[
+  \operatorname{rang}E(\Q)=\operatorname{ord}_{s=1}L(E,s).
+\]
+\end{conjecture}
+
+Le membre de droite est l'ordre d'annulation de $L(E,s)$ en $s=1$. On l'appelle le \emph{rang analytique}. À l'époque, on ne savait pas encore si ce rang était bien défini pour toute courbe elliptique sur $\Q$. Autrement dit, la fonction $L(E,s)$ admettait-elle toujours un prolongement holomorphe au voisinage de $s=1$ ?
+
+La réponse à cette question est venue de la conjecture de modularité, issue des travaux de \textbf{Yutaka Taniyama}, \textbf{Goro Shimura} et \textbf{André Weil}, et démontrée par \textbf{Christophe Breuil}, \textbf{Brian Conrad}, \textbf{Fred Diamond} et \textbf{Richard Taylor}~\cite{breuil2001modularity} en 2001. Reprenons les coefficients $a_n(E)$ de la fonction $L$ pour former la série suivante.
+\[
+ f_E(z)=\sum_{n\ge1}a_n(E)\,e^{2\pi i n z},\qquad z\in\mathbb H.
+\]
+Le niveau qui intervient ici est le \emph{conducteur} $N_E$ de la courbe elliptique $E$, un entier positif dont les diviseurs premiers sont exactement les premiers de mauvaise réduction. 
+\begin{theorem}[Modularité, Breuil, Conrad, Diamond et Taylor, 2001]
+Pour toute courbe elliptique $E/\Q$ de conducteur $N_E$, la série $f_E$ définit une forme modulaire cuspidale de poids $2$ pour $\Gamma_0(N_E)$.
+\end{theorem}
+La fonction $L$ d'une forme modulaire cuspidale se prolonge holomorphiquement à tout le plan complexe. Comme $L(E,s)$ et $L(f_E,s)$ sont données par la même série là où elle converge, ce prolongement vaut aussi pour $L(E,s)$. La modularité fournit aussi la paramétrisation $X_0(N_E)\to E$ de la section~\ref{sec:heegner}.
+\begin{rem}
+En 1993, Wiles annonça une preuve de la conjecture de modularité pour les courbes elliptiques \emph{semi-stables}, c'est-à-dire celles dont toutes les mauvaises réductions sont multiplicatives, ce qui aurait suffi pour établir le dernier théorème de Fermat. Malheureusement, la preuve contenait une lacune sérieuse. En 1995, Wiles~\cite{wiles1995modular} publia sa preuve, accompagnée d'un article écrit avec Richard Taylor~\cite{taylorwiles1995hecke} qui comblait cette lacune. Cela confirma finalement le dernier théorème de Fermat, un problème resté ouvert pendant près de 350 ans. 
+\end{rem}
+
+\subsection{Le Théorème de Coates-Wiles}
+Considérons la conjecture de Birch et Swinnerton-Dyer dans le cas où le rang analytique d'une courbe elliptique $E$ est nul. Si $L(E,1)\ne0$, peut-on démontrer que la courbe n'a qu'un nombre fini de points rationnels ? En 1977, \textbf{John Coates} et \textbf{Andrew Wiles}~\cite{coateswiles1977} apportent une réponse pour certaines courbes elliptiques à multiplication complexe.
+
+\begin{theorem}[Coates et Wiles, 1977, cas sur $\Q$]
+Soit $E/\Q$ une courbe elliptique à multiplication complexe par l'anneau des entiers d'un corps quadratique imaginaire de nombre de classes un. Si $L(E,1)\ne0$, alors $E(\Q)$ est de rang zéro.
+\end{theorem}
+Les courbes elliptiques $E_n$ du problème des nombres congruents entrent dans le cadre du théorème. Elles sont toutes à multiplication complexe par $\Z[i]$. Ainsi, pour montrer que $n$ n'est pas congruent, il suffit de prouver que $L(E_n,1)\ne0$.
+
+En 1983, \textbf{Jerrold Tunnell}~\cite[Théorèmes~3 et~4]{tunnell1983} relie $L(E_n,1)$ au carré d'un coefficient de Fourier d'une forme modulaire de poids $3/2$. La loi de transformation en ce poids diffère de celle des formes de poids entier de la section~\ref{sec:formes}. Ce qui rend le résultat utile ici, c'est que le coefficient se calcule en comptant des solutions entières.
+
+\begin{theorem}[Tunnell, 1983]
+Soit $n$ un entier positif sans facteur carré.
+\begin{enumerate}
+    \item Si $n$ est impair, notons $R_c(n)$ le nombre de triplets $(x,y,z)\in\Z^3$ tels que $n=x^2+2y^2+cz^2$. Si $n$ est congruent, alors
+    \[
+        R_8(n)=2R_{32}(n).
+    \]
+    \item Si $n$ est pair, notons $S_c(n)$ le nombre de triplets $(x,y,z)\in\Z^3$ tels que $n=2x^2+8y^2+cz^2$. Si $n$ est congruent, alors
+    \[
+        S_{16}(n)=2S_{64}(n).
+    \]
+\end{enumerate}
+Dans les deux cas, si l'on admet la conjecture de Birch et Swinnerton-Dyer pour $E_n$, l'égalité correspondante entraîne que $n$ est congruent.
+\end{theorem}
+
+Pour $n=1$, les seules solutions pour $c=8$ comme pour $c=32$ sont $(1,0,0)$ et $(-1,0,0)$. Les deux comptages donnent donc $2$, et l'égalité demanderait $2=4$. Ainsi, $1$ n'est pas congruent. On retrouve le théorème de Fermat du début de l'article. 
+
+\subsection{La Formule de Gross-Zagier}\label{sec:gross}
+Reprenons le point $P_K$ construit à la section~\ref{sec:heegner}. Comment savoir si ses multiples donnent une infinité de points distincts ? La \emph{hauteur de Néron--Tate}, notée $\widehat h$, mesure la taille arithmétique d'un point. Pour tout point $P$ à coordonnées dans un corps de nombres, cette hauteur vérifie la propriété suivante
+\[
+ \widehat h(P)=0\quad\Longleftrightarrow\quad P\text{ est un point de torsion}.
+\]
+Nous n'en donnerons pas ici les détails précis, que le lecteur intéressé trouvera dans l'ouvrage de Silverman~\cite[Chapitre~VIII, Section~9]{silverman2009arithmetic}. 
+
+En 1986, \textbf{Benedict Gross} et \textbf{Don Zagier}~\cite[Chapitre~I, Théorème~6.3]{gross1986} montrent que la hauteur de $P_K$ peut se lire dans la fonction $L$ de la courbe elliptique $E$ considérée sur $K$, notée $L(E/K,s)$.
+
+\begin{theorem}[Formule de Gross--Zagier, cas classique]\label{thm:gross}
+Soit $E/\Q$ une courbe elliptique de conducteur $N$, munie d'une paramétrisation modulaire $\varphi:X_0(N)\to E$ définie sur $\Q$ et envoyant la pointe $\infty$ sur l'origine. Soit $K$ un corps quadratique imaginaire de discriminant impair $D<-4$ dans lequel tout premier divisant $N$ se décompose en deux idéaux premiers distincts. Soient $H$ le corps de classes de Hilbert de $K$, $x$ un point de Heegner de discriminant $D$ sur $X_0(N)$ et $P_K=\operatorname{Tr}_{H/K}(\varphi(x))$. Alors il existe une constante explicite $C_{E,K,\varphi}>0$ telle que
+\[
+ L'(E/K,1)=C_{E,K,\varphi}\,\widehat h(P_K).
+\]
+\end{theorem}
+
+\begin{rem}
+À la section~\ref{sec:gauss}, nous avons rencontré le problème de Gauss pour le nombre de classes un. Plus généralement, pour un entier $h\geq1$ fixé, comment trouver tous les discriminants fondamentaux $D<0$ tels que $h(D)=h$ ? En 1976, \textbf{Dorian Goldfeld}~\cite{goldfeld1976} a montré comment borner ces discriminants à l'aide d'une courbe elliptique dont la fonction $L$ possède en $s=1$ un zéro d'ordre au moins trois. Grâce à leur formule, Gross et Zagier ont trouvé une telle courbe. On peut ainsi calculer une borne $B(h)$ telle que $|D|\leq B(h)$ pour tous les discriminants cherchés~\cite[Chapitre~I, Proposition~7.4 et Théorème~8.1]{gross1986}. Il suffit alors de calculer le nombre de classes de chacun des candidats pour en dresser la liste complète.
+\end{rem}
+
+Par la formule de Gross--Zagier, si la dérivée $L'(E/K,1)$ est non nulle, $P_K$ est d'ordre infini dans $E(K)$. Pour revenir aux points rationnels sur $\Q$, on fait intervenir une seconde courbe elliptique, la \emph{tordue quadratique} de $E$ par $D$, notée $E^{(D)}$. Si $E$ a pour équation $y^2=x^3+ax+b$, sa tordue $E^{(D)}$ peut s'écrire $Dy^2=x^3+ax+b$. Sur $K=\Q(\sqrt D)$, il suffit de poser $y'=\sqrt D\,y$ pour retrouver l'équation de $E$. L'application $(x,y)\mapsto(x,\sqrt D\,y)$ donne ainsi un isomorphisme de $E^{(D)}$ sur $E$. Leurs fonctions $L$ sur $\Q$ vérifient
+\[
+ L(E/K,s)=L(E,s)\,L(E^{(D)},s).
+\]
+Si $L(E,s)$ a un zéro simple en $s=1$, on peut choisir $K$ de sorte que $L(E^{(D)},1)\ne0$. La dérivée du produit vaut alors $L'(E,1)L(E^{(D)},1)\ne0$. Pour ce choix, le conjugué de $P_K$ diffère de $P_K$ par un point de torsion, si bien que leur somme reste d'ordre infini~\cite[Section~5, Proposition~5.3]{gross1991kolyvagin}. Or cette somme est fixe sous la conjugaison et appartient donc à $E(\Q)$. On a ainsi obtenu le point rationnel d'ordre infini que l'on cherchait~\cite[Chapitre~I, Théorème~7.3]{gross1986}. 
+Reste à savoir si $E(K)$ peut contenir un second point indépendant de $P_K$. C'est ce qu'exclut \textbf{Victor Kolyvagin}~\cite{kolyvagin1989finiteness}. Dans la formulation donnée par Gross~\cite[Théorème~1.3~(1)]{gross1991kolyvagin}, il montre que le rang de $E(K)$ est exactement un si $P_K$ est d'ordre infini.
+\begin{theorem}[Kolyvagin, 1989]
+Sous les hypothèses du théorème~\ref{thm:gross}, si $P_K$ est d'ordre infini, alors $E(K)$ est de rang un.
+\end{theorem}
+
+Sur $\Q$, les travaux de Gross, de Zagier et de Kolyvagin, joints à la modularité, donnent la conséquence suivante. Si le rang analytique de $E$ vaut zéro ou un, alors il est égal au rang de $E(\Q)$. Cette avancée a marqué une étape décisive dans l'étude de la conjecture de Birch et Swinnerton-Dyer, et de nombreux travaux ultérieurs se sont appuyés sur la formule de Gross--Zagier. 
+
+\subsection{\texorpdfstring{Évolutions du XXI\textsuperscript{e} siècle}{Évolutions du XXIe siècle}}
+Le programme initié par Gross et Zagier s'est poursuivi au XXI\textsuperscript{e} siècle. En 2012, \textbf{Xinyi Yuan}, \textbf{Shou-Wu Zhang} et \textbf{Wei Zhang}~\cite{yuan2013gross} ont étendu la formule de Gross--Zagier aux courbes de Shimura, qui généralisent les courbes modulaires. Leur formule relie la hauteur de points de Heegner sur certaines variétés abéliennes, analogues en dimension supérieure des courbes elliptiques, à la dérivée d'une fonction $L$. Ce travail prolonge les recherches de Shou-Wu Zhang et s'appuie sur des idées de Gross, de Kudla et de Waldspurger. La même année, \textbf{Ye Tian} utilise cette généralisation pour revenir au problème des nombres congruents. Son résultat permet de fixer à l'avance le nombre de diviseurs premiers impairs. Pour tout entier $k\geq1$, chacune des trois classes $5$, $6$ et $7$ modulo~$8$ contient une infinité de nombres congruents sans facteur carré ayant exactement $k$ diviseurs premiers impairs~\cite[Théorème~1.1]{tian2014congruent}.
+
+Parallèlement, le cadre des conjectures s'est élargi. Dès 1992, \textbf{Benedict Gross} et \textbf{Dipendra Prasad}~\cite{grossprasad1992} ont proposé, pour les groupes orthogonaux, un lien entre certaines intégrales, appelées \emph{périodes}, et les valeurs centrales de fonctions $L$. Avec \textbf{Wee Teck Gan}~\cite{gan2012symplectic}, ils ont ensuite étendu cette conjecture à d'autres groupes, notamment aux groupes unitaires. Sa version arithmétique prolonge l'idée de Gross et Zagier. Elle relie la hauteur de cycles algébriques, qui jouent ici le rôle des points de Heegner en dimension supérieure, à la dérivée d'une fonction $L$ en son centre. Pour étudier cette conjecture, \textbf{Wei Zhang}~\cite{zhang2012arithmetic} a adapté une méthode de Jacquet et Rallis. Il a formulé une identité locale dont dépend cette approche et a obtenu les premiers résultats dans les cas de petite dimension.
+
+\section{Conclusion}
+Le chemin parcouru, du problème des nombres congruents à la formule de Gross–Zagier, illustre la puissance de l'unification des idées en mathématiques. Des questions diophantiennes concrètes ont motivé le développement de théories abstraites -- courbes elliptiques, formes modulaires, fonctions $L$ -- qui à leur tour ont permis de résoudre des problèmes anciens et d'en poser de nouveaux.
+
+La formule de Gross-Zagier se situe au carrefour de l'arithmétique, de l'analyse et de la géométrie algébrique. En 1986, Gross et Zagier montrent que la hauteur d'un point de Heegner se lit dans la dérivée d'une fonction $L$. Bien que la conjecture BSD dans sa généralité reste ouverte, les résultats partiels obtenus grâce à cette formule et à ses généralisations constituent l'une des plus belles réussites des mathématiques contemporaines.
+
+Cette trajectoire révèle ainsi le caractère éminemment cumulatif et collectif du travail mathématique, où le progrès naît tout autant de la reformulation persistante des idées que de leur résolution définitive. La recherche mathématique se nourrit ainsi d'un héritage constamment réinterprété : chaque génération y puise pour élargir les frontières du connu, démontrant qu'une discipline avance non seulement en résolvant des problèmes, mais aussi en réinventant sans cesse sa propre mémoire.
+
+\section*{Remerciements}
+Nous tenons à exprimer notre profonde gratitude au professeur Xinyi Yuan. Cet article a été inspiré par sa conférence donnée à l'Université Tsinghua le 29 décembre 2025. Nous le remercions chaleureusement pour sa contribution exceptionnelle à ce travail.
+
+Nous dédions également ce texte à la mémoire de \textbf{Benedict Gross} (1950–2025), dont l'œuvre a profondément marqué la théorie des nombres et dont la disparition, fin 2025, a été une perte immense pour notre communauté. Son héritage traverse chaque page de cette histoire.
+
+
+\bibliographystyle{plain}  
+\bibliography{references}
+\end{document}
