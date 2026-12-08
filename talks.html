@@ -1,53 +1,128 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<title>Talks</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Talks</title>
 
-<style>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-body{
-    max-width:850px;
-    margin:40px auto;
-    padding:20px;
-    line-height:1.6;
-    font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
-    color:#222;
-}
+        body {
+            max-width: 850px;
+            margin: 48px auto;
+            padding: 0 24px 32px;
+            font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+            font-size: 17px;
+            line-height: 1.5;
+            color: #222;
+        }
 
-h2{
-    margin-top:0;
-    padding-bottom:0.2em;
-    border-bottom:1px solid #dddddd;
-}
+        h1 {
+            margin: 0 0 28px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dddddd;
+            font-size: 2.25rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
 
-a:link,
-a:visited{
-    color:#0000EE;
-    text-decoration: none;
-    text-underline-offset: 2px;
-}
+        .talk-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
 
-a:hover{
-    text-decoration:underline;
-}
+        .talk-list li {
+            margin-bottom: 18px;
+        }
 
-</style>
+        .talk-list li:last-child {
+            margin-bottom: 0;
+        }
 
+        .talk-title {
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .talk-meta {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #666666;
+        }
+
+        .talk-links {
+            margin-top: 4px;
+            font-size: 0.9375rem;
+        }
+
+        .language {
+            font-size: 0.85rem;
+            color: #666666;
+        }
+
+        a:link,
+        a:visited {
+            color: #0000EE;
+            text-decoration: none;
+            text-underline-offset: 2px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 2px solid #174b91;
+            outline-offset: 4px;
+            border-radius: 2px;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 28px auto;
+                padding: 0 20px 24px;
+                font-size: 16px;
+            }
+
+            h1 {
+                margin-bottom: 22px;
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
+    <main>
+        <h1>Talks</h1>
 
-<h2>Talks</h2>
+        <ul class="talk-list" role="list">
+            <li>
+                <div class="talk-title">
+                    Functional Equation of the Hecke
+                    <i>L</i>-Function via Adelic Integration
+                </div>
 
-<p>
-<b>Séminaire des élèves en mathématiques, École Polytechnique, December 8, 2026 </b>
-<br>
-Title: Functional Equation of the Hecke <i>L</i>-Function via Adelic Integration
-&nbsp;|&nbsp;<a href="./slides/tate_thesis.pdf">Slides</a> (In French)
-</p>
+                <div class="talk-meta">
+                    <span lang="fr">Séminaire des élèves en mathématiques, École Polytechnique</span>,
+                    <time datetime="2026-12-08">Dec. 8, 2026</time>
+                </div>
 
+                <div class="talk-links">
+                    <a href="./slides/tate_thesis.pdf">Slides</a>
+                    <span class="language">(in French)</span>
+                </div>
+            </li>
+        </ul>
+    </main>
 </body>
-
 </html>
+
