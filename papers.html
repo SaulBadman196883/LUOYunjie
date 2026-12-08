@@ -1,59 +1,138 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<title>Papers</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Papers</title>
 
-<style>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-body{
-    max-width:850px;
-    margin:40px auto;
-    padding:20px;
-    line-height:1.6;
-    font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
-    color:#222;
-}
+        body {
+            max-width: 850px;
+            margin: 48px auto;
+            padding: 0 24px 32px;
+            font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+            font-size: 17px;
+            line-height: 1.5;
+            color: #222;
+        }
 
-h2{
-    margin-top:0;
-    padding-bottom:0.2em;
-    border-bottom:1px solid #dddddd;
-}
+        h1 {
+            margin: 0 0 28px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dddddd;
+            font-size: 2.25rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
 
-a:link,
-a:visited{
-    color:#0000EE;
-    text-decoration: none;
-    text-underline-offset: 2px;
-}
+        .paper-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
 
-a:hover{
-    text-decoration:underline;
-}
+        .paper-list li {
+            margin-bottom: 18px;
+        }
 
-</style>
+        .paper-list li:last-child {
+            margin-bottom: 0;
+        }
 
+        .paper-title {
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .paper-meta {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #666666;
+        }
+
+        .paper-links {
+            margin-top: 4px;
+            font-size: 0.9375rem;
+        }
+
+        .update-date {
+            font-size: 0.85rem;
+            color: #666666;
+        }
+
+        .separator {
+            margin: 0 6px;
+            color: #999999;
+        }
+
+        a:link,
+        a:visited {
+            color: #0000EE;
+            text-decoration: none;
+            text-underline-offset: 2px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 2px solid #174b91;
+            outline-offset: 4px;
+            border-radius: 2px;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 28px auto;
+                padding: 0 20px 24px;
+                font-size: 16px;
+            }
+
+            h1 {
+                margin-bottom: 22px;
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
+    <main>
+        <h1>Papers</h1>
 
-<h2>Papers</h2>
+        <ul class="paper-list" role="list">
+            <li>
+                <div class="paper-title">
+                    Enumeration of Finite Distance Monoids
+                </div>
 
-<p>
-<b>Enumeration of Finite Distance Monoids</b><br>
-Joint with Jie Sheng.<br>
+                <div class="paper-meta">
+                    Joint with Jie Sheng.
+                </div>
 
-<a href="./papers/Finite_Distance_Monoids.pdf">PDF</a>
-(last updated Dec. 9, 2025)
+                <div class="paper-links">
+                    <a href="./papers/Finite_Distance_Monoids.pdf">PDF</a>
 
-&nbsp;|&nbsp;
+                    <span class="update-date">
+                        (last updated
+                        <time datetime="2025-12-09">Dec. 9, 2025</time>)
+                    </span>
 
-<a href="https://arxiv.org/abs/2512.07499">arXiv</a>
+                    <span class="separator" aria-hidden="true">|</span>
 
-</p>
-
+                    <a href="https://arxiv.org/abs/2512.07499">arXiv</a>
+                </div>
+            </li>
+        </ul>
+    </main>
 </body>
-
 </html>
