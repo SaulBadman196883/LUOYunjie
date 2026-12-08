@@ -1,167 +1,192 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<title>Yunjie Luo</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yunjie Luo</title>
 
-<style>
+    <style>
+        body {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+            font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+            color: #222;
+        }
 
-body{
-    max-width:850px;
-    margin:40px auto;
-    padding:20px;
-    line-height:1.6;
-    font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
-    color:#222;
-}
+        /* ---------- Header ---------- */
 
-/* ---------- Header ---------- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+        }
 
-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:30px;
-}
+        .header-text {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
 
-.header-text{
-    flex:1;
-}
+        .profile-image {
+            width: 240px;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.12);
+        }
 
-.profile-image{
-    width:240px;
-    height:auto;
-    border-radius:8px;
-    object-fit:cover;
-    box-shadow:-4px 4px 12px rgba(0,0,0,0.12);
-}
+        /* ---------- Typography ---------- */
 
-/* ---------- Typography ---------- */
+        h1 {
+            margin-top: 0;
+            margin-bottom: 0.4em;
+            font-size: 2.0em;
+        }
 
-h1{
-    margin-top:0;
-    margin-bottom:0.4em;
-    font-size:2.0em;
-}
+        h3 {
+            margin-top: 1.2em;
+        }
 
-h2{
-    margin-top:1.8em;
-    padding-bottom:0.2em;
-}
+        .cv-meta {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #666666;
+        }
 
-h3{
-    margin-top:1.2em;
-}
+        /* ---------- Research ---------- */
 
-/* ---------- Links ---------- */
+        .section-title {
+            margin: 28px 0 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dddddd;
+            font-size: 1.75rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
 
-a:link,
-a:visited{
-    color:#0000EE;
-    text-decoration: none;
-    text-underline-offset: 2px;
-}
+        .page-link {
+            margin: 18px 0;
+            font-size: 1.5rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
 
-a:hover{
-    text-decoration:underline;
-}
+        /* ---------- Links ---------- */
 
-/* ---------- Footer ---------- */
+        a:link,
+        a:visited {
+            color: #0000EE;
+            text-decoration: none;
+            text-underline-offset: 2px;
+        }
 
-footer{
-    margin-top:50px;
-    padding-top:10px;
-    border-top:1px solid #dddddd;
-    font-size:0.95em;
-    color:#666666;
-}
+        a:hover {
+            text-decoration: underline;
+        }
 
-/* ---------- Mobile ---------- */
+        a:focus-visible {
+            outline: 2px solid #174b91;
+            outline-offset: 4px;
+            border-radius: 2px;
+            text-decoration: underline;
+        }
 
-@media (max-width:700px){
+        /* ---------- Footer ---------- */
 
-header{
-    flex-direction:column-reverse;
-}
+        footer {
+            margin-top: 50px;
+            padding-top: 10px;
+            border-top: 1px solid #dddddd;
+            font-size: 0.85rem;
+            color: #666666;
+        }
 
-.profile-image{
-    width:140px;
-}
+        /* ---------- Mobile ---------- */
 
-}
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column-reverse;
+            }
 
-</style>
+            .profile-image {
+                width: 140px;
+            }
 
+            .section-title {
+                font-size: 1.625rem;
+            }
+
+            .page-link {
+                font-size: 1.375rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
+    <header>
+        <div class="header-text">
+            <h1>Yunjie Luo <span lang="zh">(罗云杰)</span></h1>
 
-<header>
+            <p>
+                I am currently a student at
+                <a href="https://www.polytechnique.edu/">École Polytechnique</a>.
+                <br>
 
-<div class="header-text">
+                Email:
+                yunjie.luo[at]polytechnique.org
+            </p>
 
-<h1>Yunjie Luo (罗云杰)</h1>
+            <h3>
+                <a href="./CV%20en.pdf">Curriculum Vitae</a>
+                <span class="cv-meta">
+                    (last updated
+                    <time datetime="2026-08-25">Aug. 25, 2026</time>)
+                </span>
+            </h3>
+        </div>
 
-<p>
-I am currently a student at
-<a href="https://www.polytechnique.edu/">
-École Polytechnique
-</a>.
-<br>
+        <img
+            class="profile-image"
+            src="./photo1.jpg"
+            alt="A photo of me"
+            title="Shot in Dalian on June 27th, 2026."
+        >
+    </header>
 
-Email:
-yunjie.luo[at]polytechnique.org
-</p>
+    <main>
+        <section aria-labelledby="research">
+            <h2 class="section-title" id="research">Research</h2>
 
-<h3>
-<a href="./CV en.pdf">
-Curriculum Vitae
-</a>
-(last updated Aug. 25, 2026)
-</h3>
+            <p>
+                My research interests are broadly in number theory
+                and combinatorics.
+            </p>
+        </section>
 
-</div>
+        <nav aria-label="Academic pages">
+            <p class="page-link">
+                <a href="./papers.html">Papers</a>
+            </p>
 
-<img
-class="profile-image"
-src="./photo1.jpg"
-alt="A photo of me"
-title="Shot in Dalian on June 27th, 2026.">
+            <p class="page-link">
+                <a href="./talks.html">Talks</a>
+            </p>
 
-</header>
+            <p class="page-link">
+                <a href="./notes.html">Notes</a>
+            </p>
+        </nav>
+    </main>
 
-<main>
-
-<h2 style="border-bottom: 1px solid #dddddd;">Research</h2>
-<p>
-My research interests are broadly in number theory and combinatorics.
-</p>
-
-<p>
-<b><a href="./papers.html">Papers</a></b>
-</p>
-
-<h2>
-<a href="./talks.html">
-Talks
-</a>
-</h2>
-
-<h2>
-<a href="./notes.html">
-Notes
-</a>
-</h2>
-
-</main>
-
-<footer>
-
-Last updated: December 6, 2026.
-
-</footer>
-
+    <footer>
+        Last updated:
+        <time datetime="2026-12-06">December 6, 2026</time>.
+    </footer>
 </body>
+</html>
 
-</html>	
